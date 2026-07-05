@@ -1,0 +1,20 @@
+# Rust build artifacts
+/target
+**/*.rs.bk
+Cargo.lock.orig
+
+# We commit Cargo.lock for the binary so builds are reproducible.
+# (Uncomment the next line if this becomes a pure library crate.)
+# Cargo.lock
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+*.log
+
+# Local blockchain data snapshots
+/data
+*.chain

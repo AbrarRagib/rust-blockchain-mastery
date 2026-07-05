@@ -1,0 +1,4 @@
+# Pin a toolchain so contributors get consistent builds.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]

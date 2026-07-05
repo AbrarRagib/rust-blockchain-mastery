@@ -1,0 +1,53 @@
+[package]
+name = "rust-blockchain-mastery"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "A complete, from-scratch blockchain implementation in Rust — the code companion to the rust-blockchain-mastery course."
+license = "MIT"
+repository = "https://github.com/your-username/rust-blockchain-mastery"
+readme = "README.md"
+keywords = ["blockchain", "rust", "cryptography", "proof-of-work", "learning"]
+categories = ["cryptography", "development-tools"]
+
+# The library crate holds every reusable building block (hashing, merkle,
+# wallet, block, chain). The binary (src/main.rs) is a small CLI demo that
+# uses the library. Splitting them keeps the teaching code importable and
+# unit-testable.
+[lib]
+name = "blockchain"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rbm"
+path = "src/main.rs"
+
+[dependencies]
+# SHA-256 implementation. `sha2` is the de-facto standard, audited, pure-Rust.
+sha2 = "0.10"
+# Hex encoding/decoding, used to render 32-byte hashes as human-readable text.
+hex = "0.4"
+# Serde is Rust's serialization framework. `derive` gives us #[derive(Serialize)].
+serde = { version = "1", features = ["derive"] }
+# JSON (de)serializer built on top of serde. Used for canonical block encoding.
+serde_json = "1"
+# Timestamps for blocks. `serde` feature lets us (de)serialize DateTime values.
+chrono = { version = "0.4", features = ["serde", "clock"] }
+# secp256k1 elliptic curve + ECDSA — the exact curve Bitcoin and Ethereum use.
+# Pure Rust (no C toolchain required). `ecdsa` enables signing/verifying.
+k256 = { version = "0.13", features = ["ecdsa"] }
+# Cryptographically secure randomness for generating private keys.
+rand_core = { version = "0.6", features = ["getrandom"] }
+# Pinned so the crate builds on the stable Rust 1.75 toolchain shipped by many
+# LTS distributions. Newer zeroize releases require the unstable edition-2024.
+zeroize = "=1.8.1"
+base64ct = "=1.6.0"
+
+[dev-dependencies]
+# Used in tests to keep example output tidy.
+hex-literal = "0.4"
+
+[profile.release]
+# Aggressive optimization for the mining loop in the demo binary.
+opt-level = 3
+lto = true
