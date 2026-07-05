@@ -45,7 +45,7 @@ base64ct = "=1.6.0"
 
 [dev-dependencies]
 # Used in tests to keep example output tidy.
-hex-literal = "0.4"
+hex-literal = "1.1"
 
 [profile.release]
 # Aggressive optimization for the mining loop in the demo binary.
