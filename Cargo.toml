@@ -35,7 +35,7 @@ serde_json = "1"
 chrono = { version = "0.4", features = ["serde", "clock"] }
 # secp256k1 elliptic curve + ECDSA — the exact curve Bitcoin and Ethereum use.
 # Pure Rust (no C toolchain required). `ecdsa` enables signing/verifying.
-k256 = { version = "0.13", features = ["ecdsa"] }
+k256 = { version = "0.14", features = ["ecdsa"] }
 # Cryptographically secure randomness for generating private keys.
 rand_core = { version = "0.6", features = ["getrandom"] }
 # Pinned so the crate builds on the stable Rust 1.75 toolchain shipped by many
